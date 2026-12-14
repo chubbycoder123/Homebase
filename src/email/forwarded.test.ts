@@ -4,21 +4,21 @@ import { describe, stripForwardPrefix, unwrapForwarded } from "./forwarded";
 // The shape Outlook uses when an Illinois email is forwarded to Gmail.
 const OUTLOOK_FORWARD = [
   "________________________________",
-  "From: students <students-bounces@cs124.org> On Behalf Of Challen, Geoffrey Werner <challen@illinois.edu>",
+  "From: announce <announce-bounces@example.com> On Behalf Of Rivera, Alex Morgan <arivera@example.com>",
   "Sent: Monday, October 12, 2026 11:26:57 AM (UTC-06:00) Central Time (US & Canada)",
-  "To: students@cs124.org",
-  "Subject: 2026-10-12: CS 124 Sites Are Down Due to a Campus Storage Problem",
+  "To: announce@example.com",
+  "Subject: 2026-10-12: Course Sites Are Down Due to a Storage Problem",
   "",
-  "Hi everyone. Our sites are down because of a campus storage problem.",
-  "Deadlines this week will be extended.",
+  "Hello all. The course sites are down because of a storage problem.",
+  "This week's deadlines are moved back.",
 ].join("\r\n");
 
 group("unwrapForwarded", () => {
   it("finds the original sender, subject, and message in an Outlook forward", () => {
-    const result = unwrapForwarded(OUTLOOK_FORWARD, "FW: 2026-10-12: CS 124 Sites Are Down Due to a Campus Storage Problem");
-    expect(result.from).toBe("Challen, Geoffrey Werner <challen@illinois.edu>");
-    expect(result.subject).toBe("2026-10-12: CS 124 Sites Are Down Due to a Campus Storage Problem");
-    expect(result.text).toBe("Hi everyone. Our sites are down because of a campus storage problem.\nDeadlines this week will be extended.");
+    const result = unwrapForwarded(OUTLOOK_FORWARD, "FW: 2026-10-12: Course Sites Are Down Due to a Storage Problem");
+    expect(result.from).toBe("Rivera, Alex Morgan <arivera@example.com>");
+    expect(result.subject).toBe("2026-10-12: Course Sites Are Down Due to a Storage Problem");
+    expect(result.text).toBe("Hello all. The course sites are down because of a storage problem.\nThis week's deadlines are moved back.");
   });
 
   it("handles Gmail's forwarded-message divider", () => {

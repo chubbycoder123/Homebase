@@ -51,7 +51,7 @@ describe("settings", () => {
   });
 
   it("only turns a destination on when it has a valid topic or address", () => {
-    const settings = sanitizeReminderSettings({ phone: true, ntfyTopic: "short", email: true, emailAddress: "rlchen4@illinois.edu" });
+    const settings = sanitizeReminderSettings({ phone: true, ntfyTopic: "short", email: true, emailAddress: "student@example.com" });
     expect(settings.phone).toBe(false);
     expect(settings.email).toBe(true);
     expect(sanitizeReminderSettings({ email: true, emailAddress: "not an email" }).email).toBe(false);
