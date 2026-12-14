@@ -1,0 +1,16 @@
+# The app online (server/worker.ts): the built app from dist/ plus the /api routes.
+# Deploy with: npm run deploy. (The reminder worker is separate, in cloud/.)
+name = "coursework-dashboard"
+main = "server/worker.ts"
+compatibility_date = "2026-10-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# Only /api goes through the worker; everything else is served straight from dist/.
+run_worker_first = ["/api/*"]
+not_found_handling = "single-page-application"
+
+# The Google keys are Cloudflare secrets, not written here:
+#   npx wrangler secret put GOOGLE_CLIENT_ID
+#   npx wrangler secret put GOOGLE_CLIENT_SECRET

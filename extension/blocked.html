@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blocked during focus</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #13294b;
+        color: #ffffff;
+        text-align: center;
+      }
+      main {
+        padding: 32px 24px;
+        max-width: 480px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+      }
+      .clock {
+        margin: 16px 0;
+        font-size: 4rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #ff8a3d;
+      }
+      p {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.5;
+      }
+      a {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: #ff5f05;
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a.secondary {
+        margin-left: 8px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Back to focus 📚</h1>
+      <p id="message">This site is blocked while your focus session is running.</p>
+      <div class="clock" id="clock" aria-live="off">--:--</div>
+      <a href="https://coursework-dashboard.coursework.workers.dev/">Back to Homebase</a>
+      <a id="reopen" class="secondary" href="#" hidden>Open the page you wanted</a>
+    </main>
+    <script src="blocked.js"></script>
+  </body>
+</html>

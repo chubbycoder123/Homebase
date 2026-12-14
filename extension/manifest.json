@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Coursework Focus Blocker",
+  "version": "1.9.0",
+  "description": "Blocks the sites you choose during Homebase focus sessions, lists your Cengage OWL and CS 124 homework, checks off work you've finished on Canvas, OWL, and cs124.org, reads your Canvas grades, and reads websites you teach it.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "alarms",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:5173/*",
+        "https://coursework-dashboard.coursework.workers.dev/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Focus blocker: edit blocked sites"
+  }
+}

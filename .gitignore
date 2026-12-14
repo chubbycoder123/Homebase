@@ -1,0 +1,28 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+.env
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+
+# Cloudflare Worker build files and local secrets
+.wrangler/
+.dev.vars
+
+# Test reports and Stryker's working copies
+test-reports/
+.stryker-tmp/
+reports/
+
+# TypeScript build cache
+*.tsbuildinfo

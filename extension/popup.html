@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Focus blocker</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --navy: #13294b;
+        --orange: #ff5f05;
+      }
+      body {
+        margin: 0;
+        width: 300px;
+        font-size: 14px;
+        background: Canvas;
+        color: CanvasText;
+      }
+      header {
+        padding: 12px 14px;
+        background: var(--navy);
+        color: #ffffff;
+        border-bottom: 3px solid var(--orange);
+      }
+      h1 {
+        margin: 0;
+        font-size: 16px;
+      }
+      #status {
+        margin: 4px 0 0;
+        font-size: 12px;
+        opacity: 0.85;
+      }
+      main {
+        padding: 12px 14px 14px;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.7;
+      }
+      ul {
+        list-style: none;
+        margin: 0 0 10px;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+      }
+      .remove {
+        border: none;
+        background: none;
+        color: inherit;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        opacity: 0.6;
+      }
+      .remove:hover {
+        opacity: 1;
+        color: #c42b1c;
+      }
+      form {
+        display: flex;
+        gap: 6px;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+        background: Canvas;
+        color: CanvasText;
+      }
+      button.add {
+        font: inherit;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        background: var(--navy);
+        color: #ffffff;
+        cursor: pointer;
+      }
+      #error {
+        margin: 6px 0 0;
+        color: #c42b1c;
+        font-size: 12px;
+      }
+      #empty {
+        margin: 0 0 10px;
+        opacity: 0.7;
+      }
+      a {
+        display: block;
+        margin-top: 12px;
+        color: inherit;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Focus blocker</h1>
+      <p id="status">Sites are blocked only during focus sessions.</p>
+    </header>
+    <main>
+      <h2>Blocked sites</h2>
+      <ul id="sites"></ul>
+      <p id="empty" hidden>No sites yet. Add one below.</p>
+      <form id="add-form">
+        <input id="site" type="text" placeholder="e.g. instagram.com" aria-label="Site to block" />
+        <button class="add" type="submit">Add</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <a href="https://coursework-dashboard.coursework.workers.dev/" target="_blank">Open Homebase</a>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

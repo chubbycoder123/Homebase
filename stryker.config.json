@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing (npm run mutate): Stryker makes small breaks in the code below, one at a time, and reports any break no test noticed. Start small and add files to 'mutate' as it proves useful.",
+  "_tsconfigNote": "Stryker only rewrites tsconfig paths for projects whose tsconfig extends files outside the project. This one doesn't, and TypeScript 7 lacks the API it uses, so it is pointed at a file that doesn't exist to skip that step.",
+  "tsconfigFile": "skip-tsconfig-rewrite.json",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.stryker.config.ts", "related": false },
+  "mutate": ["src/health/log.ts", "src/health/status.ts", "src/assignments.ts", "src/snooze.ts", "src/reminders/reminders.ts", "src/format.ts", "src/daily/daily.ts", "src/summary/today.ts", "src/layout/foldSummaries.ts"],
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "progress", "html"],
+  "htmlReporter": { "fileName": "test-reports/mutation/index.html" },
+  "tempDirName": ".stryker-tmp",
+  "concurrency": 4,
+  "thresholds": { "high": 90, "low": 75, "break": null }
+}
